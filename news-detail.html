@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подробности новости</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  body.light-theme {
+    background: #f5f5f5;
+    color: #111;
+  }
+
+  .header, .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(20,20,20,0.9);
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 10;
+  }
+  body.light-theme .header,
+  body.light-theme .footer {
+    background: #fff;
+  }
+
+  .header .logo { font-size: 1.5rem; font-weight: bold; }
+  .header nav a { margin-left: 1rem; text-decoration: none; color: inherit; font-weight: 500; transition: 0.2s; }
+  .header nav a:hover { color: #00bfff; }
+
+  #background3D {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+  }
+
+  .news-detail-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    animation: fadeIn 0.5s ease-in-out;
+    position: relative;
+    z-index: 5;
+  }
+
+  .news-detail-card {
+    background: rgba(20,20,20,0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+  }
+  body.light-theme .news-detail-card {
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .news-detail-card img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+  }
+  .news-detail-card img:hover { transform: scale(1.03); }
+
+  .news-detail-content {
+    padding: 1.5rem;
+  }
+  .news-detail-content h1 {
+    margin-top: 0;
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .news-meta { font-size: 0.9rem; color: #bbb; margin: 0.5rem 0 1rem 0; }
+  body.light-theme .news-meta { color: #555; }
+
+  .news-detail-content p { font-size: 1.1rem; line-height: 1.7; }
+  .back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1rem;
+    background: #00bfff;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .back-link:hover { background: #0095d1; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .news-detail-content h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body data-page="news-detail">
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport-news.html">Спорт</a>
+      <a href="esports-news.html">Киберспорт</a>
+      <a href="contact.html">Контакты</a>
+    </nav>
+  </header>
+
+  <div id="background3D"></div>
+
+  <main class="news-detail-container" id="newsDetail"></main>
+
+  <footer class="footer">
+    <p>© 2025 PreNews — Все права защищены</p>
+  </footer>
+
+  <script type="module">
+    import * as THREE from "https://unpkg.com/three@0.161.0/build/three.module.js";
+
+    // === 3D фон ===
+    const container = document.getElementById("background3D");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    container.appendChild(renderer.domElement);
+
+    const particleCount = 1500;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    for(let i=0;i<particleCount;i++){
+      positions[i*3] = (Math.random()-0.5)*40;
+      positions[i*3+1] = (Math.random()-0.5)*40;
+      positions[i*3+2] = (Math.random()-0.5)*40;
+    }
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions,3));
+    const material = new THREE.PointsMaterial({ color:0x00bfff, size:0.08, transparent:true, opacity:0.7 });
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+    camera.position.z = 25;
+    function animate(){ requestAnimationFrame(animate); points.rotation.y += 0.0008; points.rotation.x += 0.0004; renderer.render(scene,camera);}
+    animate();
+    window.addEventListener("resize", ()=>{camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight);});
+
+    // === Новости (пример массивы) ===
+    const sportNews = [
+      {id:1,title:"Барселона выиграла Лигу Чемпионов",date:"2025-10-28",views:10200,img:"https://images.unsplash.com/photo-1620155908143-1c432421c16b?auto=format&fit=crop&w=1200&q=80",text:"Барселона победила в финале Лиги Чемпионов, забив победный гол в дополнительное время."},
+      {id:2,title:"Реал Мадрид обыграл Атлетико",date:"2025-10-27",views:9400,img:"https://images.unsplash.com/photo-1608818321738-c8e8823e2f42?auto=format&fit=crop&w=1200&q=80",text:"В дерби Мадрида Реал вырвал победу 3:2."}
+    ];
+    const esportsNews = [
+      {id:1,title:"NAVI выиграли CS2 Major",date:"2025-10-29",views:10500,img:"https://images.unsplash.com/photo-1620155908143-1c432421c16b?auto=format&fit=crop&w=1200&q=80",text:"Украинская команда победила в главном турнире CS2 сезона."},
+      {id:2,title:"Team Spirit усилили состав",date:"2025-09-12",views:4300,img:"https://images.unsplash.com/photo-1620963029289-6f3fbf1d5f2b?auto=format&fit=crop&w=1200&q=80",text:"Команда подписала перспективного игрока на сезон."}
+    ];
+
+    // === Получаем параметры из URL ===
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get("category") || "sport";
+    const id = parseInt(urlParams.get("id") || "1");
+    const newsArray = category === "sport" ? sportNews : esportsNews;
+    const news = newsArray.find(n => n.id === id);
+
+    const containerDetail = document.getElementById("newsDetail");
+    if(news){
+      containerDetail.innerHTML = `
+        <div class="news-detail-card">
+          <img src="${news.img}" alt="${news.title}">
+          <div class="news-detail-content">
+            <h1>${news.title}</h1>
+            <div class="news-meta">📅 ${news.date} — 👁️ ${news.views}</div>
+            <p>${news.text}</p>
+            <a href="${category}-news.html" class="back-link">← Назад</a>
+          </div>
+        </div>
+      `;
+    } else {
+      containerDetail.innerHTML = `<p>Новость не найдена.</p>`;
+    }
+  </script>
+</body>
+</html>

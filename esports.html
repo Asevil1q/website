@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PreNews — Киберспорт</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/three@0.161.0/build/three.module.js"></script>
+</head>
+<body data-page="esports">
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport.html">Спорт</a>
+      <a href="esports.html" class="active">Киберспорт</a>
+        <a href="contact.html">Контакты</a>
+  <a href="create.html">Создать новость</a>
+
+
+    </nav>
+       <div class="header-right">
+  <div class="profile-icon" id="profileIcon" title="Профиль">
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Профиль">
+  </div>
+  <div class="logout-icon" id="logoutIcon" style="display: none;">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3H12v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+      </svg>
+    </div>
+  </div>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+  </header>
+
+  <div id="background3D"></div>
+
+  <main class="news-container">
+    <h1>Киберспортивные новости</h1>
+
+    <section class="news-grid">
+  <article class="news-card">
+    <img src="https://img.championat.com/i/t/e/17328084121481820442.jpg" alt="Киберспорт">
+    <h2>FIFA eWorld Cup 2025: победитель из Германии забрал главный приз</h2>
+    <p>29 октября 2025 года финал FIFA eWorld Cup прошёл в Лондоне — немецкий игрок одержал победу над финалистами из Испании и Южной Кореи, получив $250 000 призовых.</p>
+  </article>
+
+  <article class="news-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcTfTPsh5HiBrnx8w1ZufXf5qQ2PPCYOlcrA&shttps://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80" alt="Киберспорт">
+    <h2>Женская лига ESL Impact по Counter‑Strike 2 завершится в ноябре 2025</h2>
+    <p>3 октября 2025 года ESL Impact объявила, что сезон 2025 станет её последним — лига прекратит работу после финалов в ноябре из-за неспособности устойчиво развиваться. ([pcgamer.com](https://www.pcgamer.com))</p>
+  </article>
+
+  <article class="news-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGKo4CPFrN210WOa-qNFr9_h5TGn4o7Fje2w&s" alt="Киберспорт">
+    <h2>British Esports Federation и Association of School and College Leaders подписали соглашение об обучении киберспортивным навыкам</h2>
+    <p>14 октября 2025 года британская федерация киберспорта заключила меморандум с ASCL, открыв доступ для более чем 25 000 руководителей школ к тренингам и турнирам в сфере esports. ([britishesports.org](https://britishesports.org))</p>
+  </article>
+</section>
+
+   <div class="more-btn-container">
+
+  <a href="esports-news.html" class="more-btn">Читать ещё ➜</a>
+</div>
+
+<div id="gameModules" class="sport-modules hidden">
+  <div class="sport-module" data-game="cs2">CS2</div>
+  <div class="sport-module" data-game="dota2">Dota 2</div>
+  <div class="sport-module" data-game="fifa">FIFA</div>
+  <div class="sport-module" data-game="valorant">Valorant</div>
+</div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 PreNews — Все права защищены</p>
+  </footer>
+
+  <!-- Прелоадер -->
+  <div id="preloader">
+    <div class="loader-content">
+      <h1 class="loader-logo">🏆 Pre<span>News</span></h1>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>

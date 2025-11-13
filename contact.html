@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PreNews — Контакты</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/three@0.161.0/build/three.module.js"></script>
+</head>
+<body data-page="contact">
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport.html">Спорт</a>
+      <a href="esports.html">Киберспорт</a>
+      <a href="contact.html" class="active">Контакты</a>
+      <a href="create.html">Создать новость</a>
+
+    </nav>
+       <div class="header-right">
+  <div class="profile-icon" id="profileIcon" title="Профиль">
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Профиль">
+  </div>
+  <div class="logout-icon" id="logoutIcon" style="display: none;">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3H12v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+      </svg>
+    </div>
+  </div>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+  </header>
+
+  <!-- Контейнер для 3D фона -->
+  <div id="background3D"></div>
+
+<main class="contact-container">
+  <h1>Связаться с нами</h1>
+  <p>Если вы хотите предложить новость, сотрудничество или задать вопрос — напишите нам!</p>
+
+  <div class="contact-card">
+    <p>📞 Телефон: <strong>+7 987 626 75 01</strong></p>
+    <p>✉️ Email: <strong>prnews.support@gmail.com</strong></p>
+    <p>💬 Telegram: <a href="https://t.me/pre_news" target="_blank">@pre_news</a></p>
+    <p>🌐 Instagram: <a href="https://instagram.com/pre_news" target="_blank">@pre_news</a></p>
+  </div>
+
+  <h2>Создатели проекта</h2>
+  <div class="creators-container">
+    <div class="creator-card">
+        <img src="tokarev.jpg" alt="Токарев Кирилл" class="creator-photo">
+      <p class="creator-name">Токарев Кирилл</p>
+      <p class="creator-role">Frontend & Design</p>
+    </div>
+    <div class="creator-card">
+        <img src="koloskov.jpg" alt="Колосков Леонид" class="creator-photo">
+      <p class="creator-name">Колосков Леонид</p>
+      <p class="creator-role">Backend & API</p>
+    </div>
+  </div>
+</main>
+
+<style>
+.creators-container {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.creator-card {
+  background: linear-gradient(135deg, #00bfff, #0095d1);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 180px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.creator-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.creator-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #fff;
+}
+
+.creator-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.creator-role {
+  font-size: 0.9rem;
+  color: #f0f0f0;
+}
+</style>
+

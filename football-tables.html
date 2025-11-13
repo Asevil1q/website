@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Футбольные лиги — PreNews</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e1e1e, #0a0a0a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header, footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    header nav a:hover, header nav a.active {
+      color: #00bfff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .selection-container {
+      background: rgba(30,30,30,0.85);
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .selection-container h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #00bfff;
+    }
+
+    .league-options {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .league-option {
+      background: linear-gradient(145deg, #00bfff, #0095d1);
+      color: #fff;
+      padding: 25px 35px;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .league-option:hover {
+      background: linear-gradient(145deg, #0095d1, #007bb5);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport.html" class="active">Спорт</a>
+      <a href="esports.html">Киберспорт</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="selection-container">
+      <h1>Выберите лигу</h1>
+      <div class="league-options">
+        <div class="league-option" data-league="premier-league">🇬🇧 Англия — Премьер-Лига</div>
+        <div class="league-option" data-league="la-liga">🇪🇸 Испания — Ла Лига</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 PreNews — Все права защищены</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".league-option").forEach(option => {
+      option.addEventListener("click", () => {
+        const league = option.dataset.league;
+        // Переход на страницу с таблицей выбранной лиги
+        window.location.href = `football-table-${league}.html`;
+      });
+    });
+  </script>
+</body>
+</html>

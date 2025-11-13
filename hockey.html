@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КХЛ — Турнирная таблица 2025/26 | PreNews</title>
+  <style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: radial-gradient(circle at top left, #1b2735, #090a0f 70%), 
+              linear-gradient(135deg, #102030 0%, #0a0a20 100%);
+  background-blend-mode: overlay;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 10px;
+  min-height: 100vh;
+}
+
+    h1 {
+      font-size: 2.2rem;
+      color: #00dfff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(0,223,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .conference {
+      width: 100%;
+      max-width: 1200px;
+      margin: 25px 0 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffdd33;
+      text-shadow: 0 0 6px rgba(255,221,51,0.6);
+    }
+    table {
+      width: 100%;
+      max-width: 1200px;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+      background: rgba(30,30,40,0.85);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+      transition: transform 0.3s;
+    }
+    table:hover {
+      transform: scale(1.005);
+    }
+    thead {
+      background: linear-gradient(145deg, #0088cc, #005f99);
+    }
+    thead th {
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+    }
+    tbody tr {
+      transition: background 0.3s, transform 0.2s;
+      cursor: default;
+    }
+    tbody tr:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    tbody td {
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .team img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .position { color: #00dfff; font-weight: bold; }
+    .points { font-weight: bold; color: #00ff99; }
+    .goal-diff { font-weight: 600; color: #ffcc00; }
+    .back-btn {
+      margin-bottom: 30px;
+      color: #00dfff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .back-btn:hover {
+      text-decoration: underline;
+      color: #33ccff;
+    }
+    @media(max-width: 768px) {
+      table { font-size: 12px; }
+      .team img { width: 24px; height: 24px; }
+    }
+      /* Плей-офф команды — зеленая подсветка */
+  tbody tr:nth-child(-n+8) {
+    background: rgba(0, 255, 153, 0.1); 
+  }
+
+  /* Линия отделяет плей-офф от остальных */
+  tbody tr:nth-child(8) {
+    border-bottom: 3px solid #00ff99;
+  }
+  </style>
+</head>
+<body>
+
+<h1>🏒 КХЛ — Турнирная таблица 2025/26</h1>
+
+<!-- Западная конференция -->
+<div class="conference">Западная конференция</div>
+<table>
+  <thead>
+    <tr><th>#</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>З</th><th>П</th><th>+/-</th><th>Очки</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="position">1</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5WT72VH_SGFN3Xp2a9H-BhgJqDIWVakn4yw&s" alt="ЦСКА"> Локомотив</td><td>22</td><td>13</td><td>5</td><td>30</td><td>15</td><td class="goal-diff">+15</td><td class="points">32</td></tr>
+    <tr><td class="position">2</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/e/e2/HC_Torpedo_Logo.svg/781px-HC_Torpedo_Logo.svg.png" alt="СКА"> Торпедо</td><td>25</td><td>7</td><td>3</td><td>28</td><td>18</td><td class="goal-diff">+10</td><td class="points">32</td></tr>
+    <tr><td class="position">3</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/c/cc/HC_Dynamo_Minsk_Logo.svg/1200px-HC_Dynamo_Minsk_Logo.svg.png" alt="Динамо Минск"> Динамо Минск</td><td>21</td><td>6</td><td>4</td><td>25</td><td>22</td><td class="goal-diff">+3</td><td class="points">29</td></tr>
+    <tr><td class="position">4</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/OHK_Dynamo_logo.svg" alt="Автомобилист"> Динамо Москва</td><td>21</td><td>5</td><td>5</td><td>22</td><td>20</td><td class="goal-diff">+2</td><td class="points">29</td></tr>
+    <tr><td class="position">5</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/a1/HC_Severstal_Logo.svg/1200px-HC_Severstal_Logo.svg.png" alt="Металлург Мг"> Северсталь</td><td>22</td><td>5</td><td>5</td><td>21</td><td>21</td><td class="goal-diff">0</td><td class="points">28</td></tr>
+    <tr><td class="position">6</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/5/57/HC_Spartak_Moscow_Logo_2015.svg/1200px-HC_Spartak_Moscow_Logo_2015.svg.png" alt="Авангард"> Спартак</td><td>22</td><td>4</td><td>6</td><td>20</td><td>23</td><td class="goal-diff">‑3</td><td class="points">27</td></tr>
+    <tr><td class="position">7</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/8/8d/HC_Shanghai_Dragons_Logo.svg/1109px-HC_Shanghai_Dragons_Logo.svg.png" alt="Трактор"> Драконы</td><td>21</td><td>3</td><td>7</td><td>18</td><td>25</td><td class="goal-diff">‑7</td><td class="points">25</td></tr>
+    <tr><td class="position">8</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/0/03/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%A5%D0%9A_%D0%A6%D0%A1%D0%9A%D0%90.png" alt="Адмирал"> Цска</td><td>22</td><td>2</td><td>8</td><td>16</td><td>26</td><td class="goal-diff">‑10</td><td class="points">22</td></tr>
+        <tr><td class="position">9</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/0/05/HC_SKA_Logo.svg" alt="Адмирал"> СКА</td><td>21</td><td>2</td><td>8</td><td>16</td><td>26</td><td class="goal-diff">‑10</td><td class="points">20</td></tr>
+            <tr><td class="position">10</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoWf2PscY5yBIDfd6VNeR91KxGq0Ni29EHaA&s" alt="Адмирал"> Лада</td><td>22</td><td>2</td><td>8</td><td>16</td><td>26</td><td class="goal-diff">‑10</td><td class="points">14</td></tr>
+                <tr><td class="position">11</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2vOmEXc3FEoh-cYXEL3IxqvOgdrE-imQ8ig&s" alt="Адмирал"> ХК Сочи</td><td>20</td><td>2</td><td>8</td><td>16</td><td>26</td><td class="goal-diff">‑10</td><td class="points">13</td></tr>
+
+  </tbody>
+   </table>   
+   <div class="conference">Восточная конференция</div>         
+<table>
+  <thead>
+    <tr><th>#</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>З</th><th>П</th><th>+/-</th><th>Очки</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="position">1</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp_orqgiHZB94eiBH2q0CFMsrY9-ZID7OMQw&s" alt="Амур"> Металлург Мг</td><td>23</td><td>7</td><td>3</td><td>24</td><td>16</td><td class="goal-diff">+8</td><td class="points">36</td></tr>
+    <tr><td class="position">2</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaBE3RxWYecoGNw0d1k4GYB7kq4Ph60UaSvA&s" alt="Барыс"> Ак Барс</td><td>22</td><td>6</td><td>4</td><td>22</td><td>19</td><td class="goal-diff">+3</td><td class="points">32</td></tr>
+    <tr><td class="position">3</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStC5joLAK4JcnyZnNB9svywbIMMh-7NcFjjA&s" alt="Ак Барс"> Авангард</td><td>22</td><td>6</td><td>4</td><td>23</td><td>21</td><td class="goal-diff">+2</td><td class="points">30</td></tr>
+    <tr><td class="position">4</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/ae/HC_Avtomobilist_Logo.svg/1200px-HC_Avtomobilist_Logo.svg.png" alt="Локомотив"> Автомобилист</td><td>24</td><td>5</td><td>5</td><td>20</td><td>21</td><td class="goal-diff">‑1</td><td class="points">30</td></tr>
+    <tr><td class="position">5</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/5/5d/HC_Neftekhimik.svg/250px-HC_Neftekhimik.svg.png" alt="Сибирь"> Нефтехимик</td><td>24</td><td>5</td><td>5</td><td>21</td><td>22</td><td class="goal-diff">‑1</td><td class="points">27</td></tr>
+    <tr><td class="position">6</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/c/c8/Traktor_Chelyabinsk.svg/1200px-Traktor_Chelyabinsk.svg.png" alt="Нефтехимик"> Трактор</td><td>24</td><td>4</td><td>6</td><td>19</td><td>23</td><td class="goal-diff">‑4</td><td class="points">27</td></tr>
+    <tr><td class="position">7</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/b/b3/HC_Amur_Logo.svg/1200px-HC_Amur_Logo.svg.png" alt="Торпедо Н‑Новгород"> Амур</td><td>22</td><td>3</td><td>7</td><td>18</td><td>25</td><td class="goal-diff">‑7</td><td class="points">21</td></tr>
+    <tr><td class="position">8</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/a0/HC_Salavat_Yulaev_Logo.svg/250px-HC_Salavat_Yulaev_Logo.svg.png" alt="Куньлунь Ред Стар"> Салават Юлаев</td><td>22</td><td>2</td><td>8</td><td>16</td><td>27</td><td class="goal-diff">‑11</td><td class="points">20</td></tr>
+      <tr><td class="position">9</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/a1/HC_Barys_Logo.svg/250px-HC_Barys_Logo.svg.png" alt="Куньлунь Ред Стар"> Барыс</td><td>24</td><td>2</td><td>8</td><td>16</td><td>27</td><td class="goal-diff">‑11</td><td class="points">19</td></tr>
+        <tr><td class="position">10</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/6/65/HC_Sibir_Logo.svg/1200px-HC_Sibir_Logo.svg.png" alt="Куньлунь Ред Стар"> Сибирь</td><td>22</td><td>2</td><td>8</td><td>16</td><td>27</td><td class="goal-diff">‑11</td><td class="points">17</td></tr>
+    <tr><td class="position">11</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxkp23yYtf0bKGUWcftJ2aU0qXkyf4ftS-vA&s" alt="Куньлунь Ред Стар"> Адмирал</td><td>20</td><td>2</td><td>8</td><td>16</td><td>27</td><td class="goal-diff">‑11</td><td class="points">16</td></tr>
+  </tbody>
+</table>
+
+<a href="sport.html" class="back-btn">⬅ Назад к лигам</a>
+
+</body>
+</html>

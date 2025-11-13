@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Футбол — PreNews</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Градиентный фон для всей страницы */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e1e1e, #0a0a0a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header, footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    header nav a:hover, header nav a.active {
+      color: #00bfff;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .selection-container {
+      background: rgba(30, 30, 30, 0.85);
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .selection-container h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #00bfff;
+    }
+
+    .football-options {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .football-option {
+      background: linear-gradient(145deg, #00bfff, #0095d1);
+      color: #fff;
+      padding: 25px 40px;
+      border-radius: 15px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .football-option:hover {
+      background: linear-gradient(145deg, #0095d1, #007bb5);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+    }
+
+    /* Анимация появления блока */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport.html" class="active">Спорт</a>
+      <a href="esports.html">Киберспорт</a>
+
+    </nav>
+
+       <div class="header-right">
+  <div class="profile-icon" id="profileIcon" title="Профиль">
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Профиль">
+  </div>
+  <div class="logout-icon" id="logoutIcon" style="display: none;">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3H12v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+      </svg>
+    </div>
+  </div>
+  </header>
+
+  <main>
+    <div class="selection-container">
+      <h1>Футбол — выберите действие</h1>
+      <div class="football-options">
+        <div class="football-option" id="leagueTables">
+          🏟️ Таблицы лиг
+        </div>
+        <div class="football-option" id="footballNews">
+          📰 Новости
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 PreNews — Все права защищены</p>
+  </footer>
+
+  <script>
+    document.getElementById("leagueTables").addEventListener("click", () => {
+      window.location.href = "football-tables.html";
+    });
+
+    document.getElementById("footballNews").addEventListener("click", () => {
+      window.location.href = "sport-news.html";
+    });
+  </script>
+</body>
+</html>

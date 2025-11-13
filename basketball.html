@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA — Турнирная таблица | PreNews</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: url('https://images5.alphacoders.com/467/thumb-1920-467394.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 10px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.75);
+  z-index: -1;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #ff4500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 0 10px rgba(255,69,0,0.7);
+}
+
+table {
+  border-collapse: collapse;
+  width: 95%;
+  max-width: 1100px;
+  background: rgba(30,30,30,0.85);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+thead {
+  background: linear-gradient(145deg, #ff4500, #ff6347);
+}
+thead th {
+  padding: 14px 10px;
+  text-align: left;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.3s ease;
+}
+tbody tr:hover {
+  background: rgba(255,255,255,0.08);
+}
+tbody td {
+  padding: 10px 8px;
+  font-size: 14px;
+  text-align: left;
+}
+.team { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.team img { width: 28px; height: 28px; }
+
+.position { width: 30px; text-align: center; font-weight: bold; color: #ff4500; }
+.wins { color: #ffcc00; font-weight: 500; }
+.points { font-weight: bold; color: #00ff99; }
+
+.conference-title {
+  width: 95%;
+  max-width: 1100px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #00bfff;
+  margin: 25px 0 10px 0;
+  text-shadow: 0 0 8px rgba(0,191,255,0.7);
+}
+
+.last-matches {
+  width: 95%;
+  max-width: 1100px;
+  background: rgba(30,30,30,0.85);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  margin-bottom: 40px;
+}
+.last-matches h2 { color: #ff4500; font-size: 1.5rem; margin-bottom: 15px; }
+.match { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 6px; }
+.match span { font-weight: 600; width: 140px; }
+.result {
+  display: flex;          /* теперь очки идут в ряд */
+  gap: 6px;               /* расстояние между результатами */
+}
+.result div {
+  min-width: 50px;        /* одинаковая ширина для всех блоков */
+  height: 28px;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 28px;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;         /* не сжимать блоки */
+}
+.win { background: #00ff44; color: #000; }
+.draw { background: #ffeb3b; color: #000; }
+.lose { background: #ff4444; color: #fff; }
+.match span {
+  width: 140px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.top-stats { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 30px 0; }
+.stat-box { background: linear-gradient(145deg, #1e1e1e, #2a2a2a); border-radius: 15px; padding: 20px; width: 280px; box-shadow: 0 8px 20px rgba(0,0,0,0.6); transition: transform 0.3s, box-shadow 0.3s; }
+.stat-box:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.7); }
+.stat-box h3 { font-size: 1.2rem; margin-bottom: 15px; color: #ff4500; text-align: center; text-shadow: 0 0 6px rgba(255,69,0,0.5); }
+.stat-box ul { list-style: none; padding: 0; margin: 0; }
+.stat-box li { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; color: #ddd; transition: background 0.2s; }
+.stat-box li:last-child { border-bottom: none; }
+.stat-box li:hover { background: rgba(255,69,0,0.1); border-radius: 8px; }
+.team-logo { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin-right: 8px; }
+.player { flex: 1; color: #fff; font-weight: 600; }
+.value { font-weight: bold; color: #00ff99; }
+
+.back-btn { margin-top: 25px; color: #ff4500; text-decoration: none; font-weight: 600; transition:0.3s; }
+.back-btn:hover { text-decoration: underline; color: #ff6347; }
+</style>
+</head>
+<body>
+
+<h1><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/03/National_Basketball_Association_logo.svg/529px-National_Basketball_Association_logo.svg.png" style="width:80px;"> NBA 2025/26</h1>
+
+<!-- Западная конференция -->
+<div class="conference-title">Западная конференция</div>
+<table>
+<thead>
+<tr>
+<th>#</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>Очки</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="position">1</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/01/Golden_State_Warriors_logo.svg/993px-Golden_State_Warriors_logo.svg.png"> Голден Стэйт</td><td>10</td><td class="wins">8</td><td>2</td><td class="points">16</td></tr>
+<tr><td class="position">2</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Los_Angeles_Lakers_logo.svg/1200px-Los_Angeles_Lakers_logo.svg.png"> Лейкерс</td><td>10</td><td class="wins">7</td><td>3</td><td class="points">14</td></tr>
+<tr><td class="position">3</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa1jC9U7955XNPZRqXL-qHdGXCJGD2hCPpvg&s"> Даллас</td><td>10</td><td class="wins">6</td><td>4</td><td class="points">12</td></tr>
+<tr><td class="position">4</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/1200px-Denver_Nuggets.svg.png"> Денвер</td><td>10</td><td class="wins">6</td><td>4</td><td class="points">12</td></tr>
+<tr><td class="position">5</td><td class="team"><img src="https://w7.pngwing.com/pngs/743/689/png-transparent-memphis-grizzlies-nba-san-antonio-spurs-houston-rockets-nba-mammal-cat-like-mammal-carnivoran-thumbnail.png"> Мемфис</td><td>10</td><td class="wins">5</td><td>5</td><td class="points">10</td></tr>
+<tr><td class="position">6</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/d/dc/Phoenix_Suns_logo.svg"> Финикс</td><td>10</td><td class="wins">5</td><td>5</td><td class="points">10</td></tr>
+<tr><td class="position">7</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/TrailBlazers.png"> Портленд</td><td>10</td><td class="wins">4</td><td>6</td><td class="points">8</td></tr>
+<tr><td class="position">8</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/c/c7/SacramentoKings.svg"> Сакраменто</td><td>10</td><td class="wins">4</td><td>6</td><td class="points">8</td></tr>
+<tr><td class="position">9</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGF5KMXFHzyBN8xykHtEMuo7SiaPE0MsQa5A&s"> Клипперс</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">10</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcAKtGFT8vGfg3vDHKwTSGJB4xhblTLhtrLw&s"> Нью-Орлеан</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">11</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/7/77/Utah_Jazz_logo_2025.svg"> Юта</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">12</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/c/c2/Minnesota_Timberwolves_logo.svg"> Миннесота</td><td>10</td><td class="wins">2</td><td>8</td><td class="points">4</td></tr>
+<tr><td class="position">13</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/b/b9/Houston_Rockets_logo.png"> Хьюстон</td><td>10</td><td class="wins">2</td><td>8</td><td class="points">4</td></tr>
+<tr><td class="position">14</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/5/5d/Oklahoma_City_Thunder.svg"> Оклахома</td><td>10</td><td class="wins">1</td><td>9</td><td class="points">2</td></tr>
+<tr><td class="position">15</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/a/a2/San_Antonio_Spurs.svg"> Сан-Антонио</td><td>10</td><td class="wins">1</td><td>9</td><td class="points">2</td></tr>
+</tbody>
+</table>
+
+<!-- Восточная конференция -->
+<div class="conference-title">Восточная конференция</div>
+<table>
+<thead>
+<tr>
+<th>#</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>Очки</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="position">1</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fb/Miami_Heat_logo.svg/869px-Miami_Heat_logo.svg.png"> Майами</td><td>10</td><td class="wins">8</td><td>2</td><td class="points">16</td></tr>
+<tr><td class="position">2</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/8/8f/Boston_Celtics.svg"> Бостон</td><td>10</td><td class="wins">7</td><td>3</td><td class="points">14</td></tr>
+<tr><td class="position">3</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Brooklyn_Nets_newlogo.svg/907px-Brooklyn_Nets_newlogo.svg.png"> Бруклин</td><td>10</td><td class="wins">6</td><td>4</td><td class="points">12</td></tr>
+<tr><td class="position">4</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/6/67/Chicago_Bulls_logo.svg"> Чикаго</td><td>10</td><td class="wins">6</td><td>4</td><td class="points">12</td></tr>
+<tr><td class="position">5</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSS0xlv73bE0YqBUZ7rNU2Sn4qJh0Wqf0LQw&s"> Филадельфия</td><td>10</td><td class="wins">5</td><td>5</td><td class="points">10</td></tr>
+<tr><td class="position">6</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/9/9a/Atlanta_Hawks.png"> Атланта</td><td>10</td><td class="wins">5</td><td>5</td><td class="points">10</td></tr>
+<tr><td class="position">7</td><td class="team"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1wBw-X6V1Knsd649ehsAVHQ_Arl16CF2Niw&s"> Торонто</td><td>10</td><td class="wins">5</td><td>5</td><td class="points">10</td></tr>
+<tr><td class="position">8</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/c/cf/Orlando_Magic_logo.svg.png"> Орландо</td><td>10</td><td class="wins">4</td><td>6</td><td class="points">8</td></tr>
+<tr><td class="position">9</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cleveland_Cavaliers_logo.svg/1200px-Cleveland_Cavaliers_logo.svg.png"> Кливленд</td><td>10</td><td class="wins">4</td><td>6</td><td class="points">8</td></tr>
+<tr><td class="position">10</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1b/Indiana_Pacers.svg/1200px-Indiana_Pacers.svg.png"> Индиана</td><td>10</td><td class="wins">4</td><td>6</td><td class="points">8</td></tr>
+<tr><td class="position">11</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Milwaukee_Bucks_logo.svg/968px-Milwaukee_Bucks_logo.svg.png"> Милуоки</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">12</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/2/25/New_York_Knicks_logo.svg"> Нью-Йорк</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">13</td><td class="team"><img src="https://cdn.nba.com/teams/legacy/www.nba.com/wizards/sites/wizards/files/washington_wizards_logo.jpg"> Вашингтон</td><td>10</td><td class="wins">3</td><td>7</td><td class="points">6</td></tr>
+<tr><td class="position">14</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/ru/c/c4/Charlotte_Hornets_%282014%29.svg"> Шарлотт</td><td>10</td><td class="wins">2</td><td>8</td><td class="points">4</td></tr>
+<tr><td class="position">15</td><td class="team"><img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Logo_of_the_Detroit_Pistons.png"> Детройт</td><td>10</td><td class="wins">1</td><td>9</td><td class="points">2</td></tr>
+</tbody>
+</table>
+
+<!-- Последние 5 матчей -->
+<div class="last-matches">
+  <h2>Последние 5 матчей команд</h2>
+
+  <div class="match">
+    <span>Голден Стэйт</span>
+    <div class="result">
+      <div class="win">120-110</div>
+      <div class="win">115-102</div>
+      <div class="lose">98-105</div>
+      <div class="win">125-118</div>
+      <div class="win">130-121</div>
+    </div>
+  </div>
+
+  <div class="match">
+    <span>Лейкерс</span>
+    <div class="result">
+      <div class="win">112-105</div>
+      <div class="lose">101-110</div>
+      <div class="win">120-115</div>
+      <div class="win">118-112</div>
+      <div class="lose">102-108</div>
+    </div>
+  </div>
+
+  <div class="match">
+    <span>Майами</span>
+    <div class="result">
+      <div class="win">105-100</div>
+      <div class="win">110-103</div>
+      <div class="lose">99-108</div>
+      <div class="win">115-109</div>
+      <div class="win">120-118</div>
+    </div>
+  </div>
+</div>
+
+<!-- Топ-статистика игроков -->
+<div class="top-stats">
+  <div class="stat-box">
+    <h3>🔥 Лучшие бомбардиры</h3>
+    <ul>
+      <li><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/01/Golden_State_Warriors_logo.svg/993px-Golden_State_Warriors_logo.svg.png" class="team-logo"><span class="player">Стеф Карри</span><span class="value">28.5 очка</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Los_Angeles_Lakers_logo.svg/1200px-Los_Angeles_Lakers_logo.svg.png" class="team-logo"><span class="player">Леброн Джеймс</span><span class="value">27.8 очка</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fb/Miami_Heat_logo.svg/869px-Miami_Heat_logo.svg.png" class="team-logo"><span class="player">Джимми Батлер</span><span class="value">26.2 очка</span></li>
+    </ul>
+  </div>
+
+  <div class="stat-box">
+    <h3>🎯 Рекордные передачи</h3>
+    <ul>
+      <li><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Los_Angeles_Lakers_logo.svg/1200px-Los_Angeles_Lakers_logo.svg.png" class="team-logo"><span class="player">Лука Дончиć</span><span class="value">9 передач</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/ru/8/8f/Boston_Celtics.svg" class="team-logo"><span class="player">Джейсон Тейтум</span><span class="value">8 передач</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fb/Miami_Heat_logo.svg/869px-Miami_Heat_logo.svg.png" class="team-logo"><span class="player">Бэм Адебасйо</span><span class="value">7 передач</span></li>
+    </ul>
+  </div>
+
+  <div class="stat-box">
+    <h3>🧤 Лучшие блоки</h3>
+    <ul>
+      <li><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/76/Denver_Nuggets.svg/1200px-Denver_Nuggets.svg.png" class="team-logo"><span class="player">Никола Йокич</span><span class="value">2.3 блоков</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/01/Golden_State_Warriors_logo.svg/993px-Golden_State_Warriors_logo.svg.png" class="team-logo"><span class="player">Дрю Грин</span><span class="value">1.8 блоков</span></li>
+      <li><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Los_Angeles_Lakers_logo.svg/1200px-Los_Angeles_Lakers_logo.svg.png" class="team-logo"><span class="player">Энтони Дэвис</span><span class="value">1.7 блоков</span></li>
+    </ul>
+  </div>
+</div>
+
+<a href="sport.html" class="back-btn">⬅ Назад к лигам</a>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PreNews — Спорт</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://unpkg.com/three@0.161.0/build/three.module.js"></script>
+</head>
+<body data-page="sport">
+  <header class="header">
+    <div class="logo">🏆 <span>PreNews</span></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="sport.html" class="active">Спорт</a>
+      <a href="esports.html">Киберспорт</a>
+      <a href="contact.html">Контакты</a>
+      <a href="create.html">Создать новость</a>
+
+    </nav>
+       <div class="header-right">
+  <div class="profile-icon" id="profileIcon" title="Профиль">
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Профиль">
+  </div>
+  <div class="logout-icon" id="logoutIcon" style="display: none;">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3H12v2h8v14h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+      </svg>
+    </div>
+  </div>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+  </header>
+
+  <div id="background3D"></div>
+
+  <main class="news-container">
+    <h1>Спортивные новости</h1>
+
+   <section class="news-grid">
+  <article class="news-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQILmwzJuw0g0Z-kO5Fa80Iz4al884_PBgKZg&s" alt="Футбол">
+    <h2>«Барселона» подписала нового капитана и объявила стратегию на 2026 год</h2>
+    <p>28 октября 2025 года «Барселона» официально назвала нового капитана команды и объявила пятилетнюю программу развития, ориентированную на молодых испанских игроков.</p>
+  </article>
+
+  <article class="news-card">
+    <img src="https://resources.premierleague.pulselive.com/premierleague/photo/2025/10/02/7b958b94-7f03-4e53-9b6c-712bbb129255/POTM_NOMINEES_16x9.png" alt="Футбол">
+    <h2>Шорт‑лист номинантов на EA SPORTS Player of the Month за октябрь 2025 опубликован</h2>
+    <p>30 октября 2025 года официальный список из восьми звёзд Премьер‑Лиги Великобритании опубликован на сайте лиги.</p>
+  </article>
+
+  <article class="news-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP041Yz3Y8E1AuIQEznxIkPaBTGDis8sp0mA&s" alt="Киберспорт">
+    <h2>International Olympic Committee и Saudi Arabia досрочно завершили 12‑летнее партнёрство в киберспорте</h2>
+    <p>30 октября 2025 года IOC объявил о прекращении сотрудничества по проекту Olympic Esports Games после пересмотра стратегии.</p>
+  </article>
+</section>
+
+<div class="more-btn-container">
+  <button id="sportBtn" class="sport-btn">Выбрать спорт ▼</button>
+  
+  <div id="sportModules" class="sport-modules hidden">
+    <div class="sport-module" data-sport="football">
+      ⚽ Футбол
+    </div>
+    <div class="sport-module" data-sport="basketball">
+      🏀 Баскетбол
+    </div>
+    <div class="sport-module" data-sport="hockey">
+      🏒 Хоккей
+    </div>
+  </div>
+
+  <a href="sport-news.html" class="more-btn">Читать ещё ➜</a>
+</div>
+
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 PreNews — Все права защищены</p>
+  </footer>
+
+  <!-- Прелоадер -->
+  <div id="preloader">
+    <div class="loader-content">
+      <h1 class="loader-logo">🏆 Pre<span>News</span></h1>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
